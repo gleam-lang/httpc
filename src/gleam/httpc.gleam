@@ -103,7 +103,6 @@ fn string_header(header: #(Charlist, Charlist)) -> #(String, String) {
   #(charlist.to_string(k), charlist.to_string(v))
 }
 
-// TODO: refine error type
 /// Send a HTTP request of binary data using the default configuration.
 ///
 /// If you wish to use some other configuration use `dispatch_bits` instead.
@@ -115,7 +114,6 @@ pub fn send_bits(
   |> dispatch_bits(req)
 }
 
-// TODO: refine error type
 /// Send a HTTP request of binary data with the `BytesTree` type using the default configuration.
 ///
 /// If you wish to use some other configuration use `dispatch_tree` instead.
@@ -127,10 +125,9 @@ pub fn send_tree(
   |> dispatch_tree(req)
 }
 
-// TODO: refine error type
 /// Send a HTTP request.
 ///
-fn do_dispatch(
+fn dispatch_request(
   config: Configuration,
   req: Request(body_type),
 ) -> Result(Response(BitArray), HttpError) {
@@ -178,24 +175,22 @@ fn do_dispatch(
   Ok(Response(status, list.map(headers, string_header), resp_body))
 }
 
-// TODO: refine error type
 /// Send a HTTP request of binary data.
 ///
 pub fn dispatch_bits(
   config: Configuration,
   req: Request(BitArray),
 ) -> Result(Response(BitArray), HttpError) {
-  do_dispatch(config, req)
+  dispatch_request(config, req)
 }
 
-// TODO: refine error type
 /// Send a HTTP request of binary data with the `BytesTree` type.
 ///
 pub fn dispatch_tree(
   config: Configuration,
   req: Request(BytesTree),
 ) -> Result(Response(BitArray), HttpError) {
-  do_dispatch(config, req)
+  dispatch_request(config, req)
 }
 
 /// Configuration that can be used to send HTTP requests.
@@ -278,7 +273,6 @@ pub fn dispatch(
   }
 }
 
-// TODO: refine error type
 /// Send a HTTP request of unicode data using the default configuration.
 ///
 /// If you wish to use some other configuration use `dispatch` instead.

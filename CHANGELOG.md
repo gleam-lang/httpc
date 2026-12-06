@@ -1,9 +1,10 @@
 # Changelog
 
-## Unreleased
+## v5.1.0 - 2026-12-06
 
 - Fixed a bug where requests to IPv6 literal hosts would fail.
-- Added the `send_tree` and `dispatch_tree` functions to send data using the `BytesTree` type
+- Added the `send_tree` and `dispatch_tree` functions to send data using the
+  `BytesTree` type
 
 ## v5.0.0 - 2025-07-12
 
